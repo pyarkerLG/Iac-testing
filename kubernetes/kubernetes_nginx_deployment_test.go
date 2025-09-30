@@ -16,7 +16,7 @@ func TestKubernetesNginxDeployment(t *testing.T) {
 	kubeResourcePath := "./nginx-deployment.yaml"
 
 	// Setup the kubectl config and context.
-	options := k8s.NewKubectlOptions("", "", "default")
+	options := k8s.NewKubectlOptions("", "", "test-namespace")
 
 	// At the end of the test, run "kubectl delete" to clean up any resources that were created.
 	defer k8s.KubectlDelete(t, options, kubeResourcePath)
