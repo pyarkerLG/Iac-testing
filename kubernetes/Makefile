@@ -41,8 +41,7 @@ cleanup-rbac:
 gcloud-login:
 	@$(GCP) auth application-default login
 
-access-token:
-	@$(GCP) config config-helper --format=json | jq .credential.access_token
+
 
 destroy: cleanup-rbac
 	@$(GCP) container clusters delete $(NAME) --async --quiet
