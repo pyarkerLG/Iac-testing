@@ -18,6 +18,12 @@ func TestTerraformAws(t *testing.T) {
 	terraformOptions := terraform.WithDefaultRetryableErrors(t, &terraform.Options{
 		// The path to where our Terraform code is located
 		TerraformDir: ".",
+		
+		// Override the security group CIDR blocks to allow public access for testing
+		// WARNING: This is only for testing purposes. In production, use more restrictive CIDR blocks.
+		Vars: map[string]interface{}{
+			"allowed_cidr_blocks": []string{"0.0.0.0/0"},
+		},
 	})
 
 	// At the end of the test, run `terraform destroy` to clean up any resources that were created.
