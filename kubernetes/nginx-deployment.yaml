@@ -4,12 +4,12 @@ metadata:
   name: nginx-service
   namespace: test-namespace
 spec:
-  type: LoadBalancer
-  # type: NodePort
+  type: NodePort
   ports:
     - port: 18080
       targetPort: 80
       protocol: TCP
+      nodePort: 30080
   selector:
     app: nginx
 ---
@@ -33,3 +33,23 @@ spec:
         image: nginx:1.19.4-alpine
         ports:
         - containerPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: nginx-network-policy
+  namespace: test-namespace
+spec:
+  podSelector:
+    matchLabels:
+      app: nginx
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: test-namespace
+    ports:
+    - protocol: TCP
+      port: 80
